@@ -1,4 +1,4 @@
-# KIWI – Automation Testing
+# KIWI – Automation Testing using Playwright
 
 Hi 👋 This repo holds the end-to-end tests for **KIWI** on staging, written with **Playwright + TypeScript** by the QA team at MoonTech.
 
@@ -8,10 +8,20 @@ It is split into **4 parts**, each with its own command:
 |---|---|---|---|
 | **Onboarding** | a brand-new provider from zero, with a full store | `staging-web.mykiwi.vip` | `npm run test:onboarding` |
 | **Provider** | every screen of the provider website | `staging-web.mykiwi.vip` | `npm run test:provider` |
-| **Admin** | every screen of the admin dashboard + Admin ↔ Provider / Landing links | `staging-dashboard.mykiwi.vip` | `npm run test:admin` / `npm run test:integration` |
+| **Admin** | every screen of the admin dashboard, **in Arabic**: tables (sort / pagination / CSV / filters), details, forms, catalog CRUD, settings, roles, and a full language check (no English left in the Arabic UI) | `staging-dashboard.mykiwi.vip` | `npm run test:admin` |
+| **Integration** | data flowing between the parts: onboarding provider → admin, landing contact form → admin, admin catalog → provider | both | `npm run test:integration` |
 | **Landing** | the public home page: sections, AR/EN, app links, contact form, sign-up as a provider | `staging-web.mykiwi.vip` | `npm run test:landing` |
 
-Everything in one go: `npm run test:everything` (or `npm run test:everything:headless`).
+Everything in one go: `npm run test:everything` (or `npm run test:everything:headless`). It runs onboarding → provider → admin → landing → integration, in that order (integration needs the account onboarding just created).
+
+### Status (30-11-2026)
+
+All 5 parts pass on staging. The only red-looking tests are the **known bugs** below (they are marked `test.fail()`, so they count as passed while the bug is there). Decisions that shaped the tests:
+
+- The admin is tested **in Arabic only** (`ADMIN_LANG=ar` is the default; `ADMIN_LANG=en` still works).
+- Staging has the **Free plan only** (10 branches / 10 workers) – paid-plan tests are skipped, and "all branches" is open on the free plan.
+- The provider **profile photo is optional**; country names in English in the Arabic admin are accepted.
+- An approved store **can** still be rejected by the admin (not a bug).
 
 The rest of this section explains Onboarding + Provider. Admin and Landing have their own sections further down.
 
@@ -44,8 +54,8 @@ No fixed test accounts and no manual data. Each run starts clean and checks data
 ## Install it (one time only)
 
 ```bash
-git clone https://github.com/2laamohamed/Kiwi-provider-Automation-Testing.git
-cd Kiwi-provider-Automation-Testing
+git clone https://github.com/2laamohamed/Kiwi-Automation-Testing-Using-Playwright.git
+cd Kiwi-Automation-Testing-Using-Playwright
 
 npm ci                              # installs the packages
 npx playwright install chromium     # installs the browser
@@ -323,7 +333,7 @@ What they cover:
 | **N12** | Admin › Scraped stores | The browser tab title is "Scraping" without "- Kiwi" | FE (Low) |
 | **N13** | Admin › translations | 2 Arabic keys missing (`helpSupport.conversation.adminFallback / customerFallback`). This is why replies show "admin" | FE |
 | **N14** | Admin › translations | Arabic texts with English in them: login "… مع Name", "Kiwi Hair Salon", "Arabic" instead of "العربية" | FE |
-| **N15** | Admin (Arabic) | Country names shown in English: Plan subscriptions, Order/Appointment service fee, Minimum withdrawal | FE + BE |
+| **N16** | Admin › Campaigns | The audience name in campaign details is not a link to the audience | FE |
 | **R1** | Landing › App links | App Store links are the bare `https://apps.apple.com/` | FE / Data |
 | **R2** | Landing › Contact / footer | Placeholder contact & social data, and the English Terms page is in Arabic | Data |
 
@@ -333,7 +343,7 @@ What they cover:
 2. التشغيل من غير ما المتصفح يفتح: `npm run test:headless`. ولو عايز تتفرج على المتصفح وهو شغال: `npm run test:all`.
 3. التقرير: `npm run report`.
 4. كل رن بيعمل حساب بروفايدر جديد وداتا جديدة، وتستات البروفايدر بتكمّل على الحساب ده.
-5. الباج المعروف (L4) بيتحسب ناجح لحد ما تتصلح. والتستات اللي عليها skip مكتوب سببها في آخر الرن.
-6. الأدمن والربط: اكتب `ADMIN_EMAIL` و `ADMIN_PASSWORD` في `.env`، وبعدها `npm run test:admin` و `npm run test:integration` (الربط محتاج onboarding يتشغّل الأول).
+5. الباجات المعروفة (الجدول اللي فوق) بتتحسب ناجحة لحد ما تتصلح. والتستات اللي عليها skip مكتوب سببها في آخر الرن.
+6. الأدمن بيتست **بالعربي بس**. اكتب `ADMIN_EMAIL` و `ADMIN_PASSWORD` في `.env`، وبعدها `npm run test:admin` و `npm run test:integration` (الربط محتاج onboarding يتشغّل الأول).
 7. اللاندنج: `npm run test:landing` (ديسكتوب + موبايل أندرويد). لينكات Google Play لازم تشتغل، أما لينكات App Store فمتعلّمة باج معروف (R1) لحد ما آبل تقبل التطبيقات.
 8. الكل مرة واحدة: `npm run test:everything`.
