@@ -117,12 +117,25 @@ test.describe('Admin ↔ Provider', () => {
     const id = await cats.create({ en: `QA Auto Service Group ${RUN}`, ar, businessCategories: [BUSINESS] });
 
     const p = await openProviderAs(browser, who);
-    expect(await providerServiceGroups(p, who.branchId), 'provider sees the new group').toContain(ar);
+    // البروفايدر ممكن يكون عامل cache للقايمة – بنفتحها تاني لحد دقيقة ونص
+    await expect
+      .poll(() => providerServiceGroups(p, who.branchId), {
+        message: 'provider sees the new group',
+        timeout: 90_000,
+        intervals: [5_000, 10_000, 15_000],
+      })
+      .toContain(ar);
 
     await cats.goto();
     await cats.searchFor(L(`QA Auto Service Group ${RUN}`, ar));
     await cats.remove(id);
-    expect(await providerServiceGroups(p, who.branchId), 'deleted group is gone').not.toContain(ar);
+    await expect
+      .poll(() => providerServiceGroups(p, who.branchId), {
+        message: 'deleted group is gone',
+        timeout: 90_000,
+        intervals: [5_000, 10_000, 15_000],
+      })
+      .not.toContain(ar);
 
     await p.context().close();
     await admin.context().close();
@@ -141,12 +154,24 @@ test.describe('Admin ↔ Provider', () => {
     const id = await cats.create({ en: `QA Auto Product Cat ${RUN}`, ar, businessCategories: [BUSINESS] });
 
     const p = await openProviderAs(browser, who);
-    expect(await providerProductCategories(p), 'provider sees the new category').toContain(ar);
+    await expect
+      .poll(() => providerProductCategories(p), {
+        message: 'provider sees the new category',
+        timeout: 90_000,
+        intervals: [5_000, 10_000, 15_000],
+      })
+      .toContain(ar);
 
     await cats.goto();
     await cats.searchFor(L(`QA Auto Product Cat ${RUN}`, ar));
     await cats.remove(id);
-    expect(await providerProductCategories(p), 'deleted category is gone').not.toContain(ar);
+    await expect
+      .poll(() => providerProductCategories(p), {
+        message: 'deleted category is gone',
+        timeout: 90_000,
+        intervals: [5_000, 10_000, 15_000],
+      })
+      .not.toContain(ar);
 
     await p.context().close();
     await admin.context().close();

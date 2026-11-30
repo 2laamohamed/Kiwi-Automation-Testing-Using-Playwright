@@ -72,7 +72,8 @@ test.describe('Profile', () => {
   // التست بيقفل بـ "رجوع" (مش بيفعّل 2FA عشان الدخول بالـ 9999 يفضل شغال).
   test('2FA setup starts with a WhatsApp code step', async ({ profile, page }) => {
     await profile.setupAuthenticator.click();
-    const dlg = page.getByRole('dialog').filter({ hasText: 'تفعيل المصادقة' });
+    // النافذة بقى عنوانها "تحقق من واتساب" (كان "تفعيل المصادقة")
+    const dlg = page.getByRole('dialog').filter({ hasText: /تفعيل المصادقة|تحقق من واتساب/ });
     await expect(dlg).toBeVisible();
     await expect(dlg).toContainText(/واتساب/);
     await expect(dlg.getByRole('button', { name: 'متابعة' })).toBeVisible();

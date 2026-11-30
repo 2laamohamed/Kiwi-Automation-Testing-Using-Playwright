@@ -103,7 +103,19 @@ test.describe('Marketplace products', () => {
       return;
     }
     // (30-11) التاب مفتوح على الخطة المجانية: كروت المنتجات بتظهر وعليها رقم المخزون
-    await expect(products.rows.first().or(products.cards.first())).toBeVisible({ timeout: 30_000 });
+    // "جميع الفروع" ساعات بيرجّع "فشل تحميل البيانات – Network Error" – بندوس "حاول مرة أخرى" لحد مرتين
+    const retry = page.getByRole('button', { name: 'حاول مرة أخرى' });
+    for (let i = 0; i < 2 && (await retry.isVisible().catch(() => false)); i++) {
+      test
+        .info()
+        .annotations.push({
+          type: 'issue',
+          description: 'All branches products: "فشل تحميل البيانات – Network Error" (retried)',
+        });
+      await retry.click();
+      await page.waitForTimeout(3_000);
+    }
+    await expect(products.rows.or(products.cards).first()).toBeVisible({ timeout: 30_000 });
     if (
       !(await page
         .getByText(/إجمالي المخزون|المخزون الكلي/)
