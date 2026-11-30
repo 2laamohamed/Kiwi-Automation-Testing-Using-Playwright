@@ -1,0 +1,22 @@
+# dependencies
+node_modules
+
+# Playwright output
+/test-results/
+/playwright-report/
+/playwright-report-admin/
+/test-results-admin/
+/playwright-report-admin-ar/
+/test-results-admin-ar/
+/playwright-report-admin-en/
+/test-results-admin-en/
+/playwright-report-landing/
+/test-results-landing/
+/blob-report/
+/playwright/.cache/
+
+# saved login sessions (tokens) and local settings – never commit
+.auth/
+.env
+.secrets
+otp.txt
