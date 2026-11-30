@@ -1,6 +1,6 @@
 # KIWI – Automation Testing using Playwright
 
-Hi 👋 This repo holds the end-to-end tests for **KIWI** on staging, written with **Playwright + TypeScript** by the QA team at MoonTech.
+Hi 👋 This repo holds the end-to-end tests for **KIWI** on staging, written with **Playwright + TypeScript** 
 
 It is split into **4 parts**, each with its own command:
 
@@ -20,8 +20,6 @@ All 5 parts pass on staging. The only red-looking tests are the **known bugs** b
 
 - The admin is tested **in Arabic only** (`ADMIN_LANG=ar` is the default; `ADMIN_LANG=en` still works).
 - Staging has the **Free plan only** (10 branches / 10 workers) – paid-plan tests are skipped, and "all branches" is open on the free plan.
-- The provider **profile photo is optional**; country names in English in the Arabic admin are accepted.
-- An approved store **can** still be rejected by the admin (not a bug).
 
 The rest of this section explains Onboarding + Provider. Admin and Landing have their own sections further down.
 
@@ -334,8 +332,6 @@ What they cover:
 | **N13** | Admin › translations | 2 Arabic keys missing (`helpSupport.conversation.adminFallback / customerFallback`). This is why replies show "admin" | FE |
 | **N14** | Admin › translations | Arabic texts with English in them: login "… مع Name", "Kiwi Hair Salon", "Arabic" instead of "العربية" | FE |
 | **N16** | Admin › Campaigns | The audience name in campaign details is not a link to the audience | FE |
-| **R1** | Landing › App links | App Store links are the bare `https://apps.apple.com/` | FE / Data |
-| **R2** | Landing › Contact / footer | Placeholder contact & social data, and the English Terms page is in Arabic | Data |
 
 ## بالعربي باختصار
 
