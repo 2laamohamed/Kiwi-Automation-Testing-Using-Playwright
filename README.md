@@ -328,7 +328,6 @@ What they cover:
 | **R4** | Admin › Withdrawals | "Delayed" withdrawals are counted in All but sit under no tab | FE + BE |
 | **R6** | Admin › Coupons | A store coupon for one service is listed as "Applies to: All". Set `COUPON_SINGLE_SERVICE_CODE`, otherwise it's skipped | FE + BE |
 | **N11** | Landing › For business owners | The section has no heading (h1/h2) – accessibility / SEO | FE (Low) |
-| **N12** | Admin › Scraped stores | The browser tab title is "Scraping" without "- Kiwi" | FE (Low) |
 | **N13** | Admin › translations | 2 Arabic keys missing (`helpSupport.conversation.adminFallback / customerFallback`). This is why replies show "admin" | FE |
 | **N14** | Admin › translations | Arabic texts with English in them: login "… مع Name", "Kiwi Hair Salon", "Arabic" instead of "العربية" | FE |
 | **N16** | Admin › Campaigns | The audience name in campaign details is not a link to the audience | FE |

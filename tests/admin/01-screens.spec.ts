@@ -80,14 +80,6 @@ test.describe('Admin login page', () => {
 test.describe('Every admin screen opens', () => {
   for (const route of ROUTES) {
     test(`${route} opens without errors`, async ({ page, health }) => {
-      // (BUG N12) عنوان تاب صفحة السحب "Scraping" بس – من غير "- Kiwi" زي باقي الصفحات
-      if (route === '/dashboard/scraped-stores') {
-        test.fail(true, 'N12 – the browser tab title is "Scraping" without "- Kiwi" (FE, Low)');
-        test.info().annotations.push({
-          type: 'known bug N12',
-          description: 'Scraped stores page title has no "Kiwi"',
-        });
-      }
       await page.goto(route);
       await page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => undefined);
       await expect(page).not.toHaveURL(/\/login/);
@@ -95,7 +87,8 @@ test.describe('Every admin screen opens', () => {
       await expect(
         page.locator('main, [data-testid$="-page"], [data-testid$="-layout"], table').first(),
       ).toBeVisible({ timeout: 45_000 });
-      await expect(page).toHaveTitle(/Kiwi/);
+      // صفحة السحب عنوانها "Scraping" من غير "Kiwi" – مش باج (قرار Alaa 30-11)
+      await expect(page).toHaveTitle(route === '/dashboard/scraped-stores' ? /\S/ : /Kiwi/);
       await expect(page.getByText(/Application error|Something went wrong/i)).toHaveCount(0);
       await health.expectHealthy();
     });
